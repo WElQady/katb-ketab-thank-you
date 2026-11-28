@@ -6,655 +6,169 @@
   <title>شكراً لمشاركتكم فرحتنا | م &amp; و</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg-color: #faf8f5;
-      --card-bg: #ffffff;
-      --gold-primary: #9a793c;
-      --gold-light: #e6d8bd;
-      --text-dark: #24211e;
-      --text-muted: #57524d;
-      --success-bg: #f1f7f1;
-      --success-border: #6f9f6f;
-      --success-text: #224a22;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Cairo', sans-serif;
-      background-color: var(--bg-color);
-      background-image: radial-gradient(#e6dccb 1px, transparent 1px);
-      background-size: 24px 24px;
-      color: var(--text-dark);
-      line-height: 1.75;
-      padding: 20px 15px 60px;
-    }
-
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-    .music-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      background: var(--card-bg);
-      border: 1px solid var(--gold-light);
-      border-radius: 16px;
-      padding: 12px 18px;
-      margin-bottom: 20px;
-      box-shadow: 0 6px 18px rgba(154, 121, 60, 0.08);
-    }
-
-    .music-info {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text-dark);
-    }
-
-    .music-info span {
-      display: block;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      font-weight: 400;
-    }
-
-    .btn-music {
-      background: var(--gold-primary);
-      color: #ffffff;
-      border: none;
-      padding: 9px 18px;
-      border-radius: 20px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .btn-music:hover { background: #81632e; }
-
-    .header-card {
-      background: var(--card-bg);
-      border: 1px solid var(--gold-light);
-      border-radius: 22px;
-      padding: 36px 24px;
-      text-align: center;
-      box-shadow: 0 10px 30px rgba(154, 121, 60, 0.08);
-      position: relative;
-      margin-bottom: 24px;
-    }
-
-    .header-card::before {
-      content: "";
-      position: absolute;
-      inset: 10px;
-      border: 1px solid var(--gold-light);
-      border-radius: 16px;
-      pointer-events: none;
-    }
-
-    .monogram {
-      font-family: 'Amiri', serif;
-      font-size: 3.4rem;
-      font-weight: 700;
-      color: var(--text-dark);
-      line-height: 1.2;
-    }
-
-    .divider {
-      width: 85px;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
-      margin: 14px auto 18px;
-    }
-
-    h1 {
-      font-family: 'Amiri', serif;
-      font-size: 2rem;
-      color: #7e612d;
-      margin-bottom: 12px;
-    }
-
-    .thank-text {
-      font-size: 1.02rem;
-      color: var(--text-muted);
-      max-width: 500px;
-      margin: 0 auto 18px;
-    }
-
-    .dua-banner {
-      background: #fdfaf4;
-      border-right: 3px solid var(--gold-primary);
-      padding: 11px 18px;
-      border-radius: 8px;
-      font-family: 'Amiri', serif;
-      font-size: 1.2rem;
-      color: var(--text-dark);
-      display: inline-block;
-    }
-
-    .form-card,
-    .keepsake-panel {
-      background: var(--card-bg);
-      border: 1px solid var(--gold-light);
-      border-radius: 20px;
-      padding: 28px 20px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
-      margin-bottom: 24px;
-    }
-
-    .section-title {
-      font-family: 'Amiri', serif;
-      font-size: 1.55rem;
-      color: var(--text-dark);
-      text-align: center;
-      margin-bottom: 6px;
-    }
-
-    .section-subtitle {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      text-align: center;
-      margin-bottom: 20px;
-    }
-
-    .form-group { margin-bottom: 16px; }
-
-    label {
-      display: block;
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: var(--text-dark);
-      margin-bottom: 6px;
-    }
-
-    input[type="text"],
-    textarea {
-      width: 100%;
-      padding: 12px 15px;
-      border: 1px solid #d5cbb9;
-      border-radius: 10px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.96rem;
-      color: var(--text-dark);
-      background-color: #fcfbfa;
-    }
-
-    input[type="text"]:focus,
-    textarea:focus {
-      outline: none;
-      border-color: var(--gold-primary);
-      background-color: #ffffff;
-    }
-
-    textarea { min-height: 110px; resize: vertical; }
-
-    .quick-duas {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .chip {
-      background: #f5efe4;
-      color: #6b5326;
-      border: 1px solid #decba8;
-      padding: 6px 12px;
-      border-radius: 20px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .chip:hover { background: var(--gold-primary); color: #ffffff; }
-
-    .btn-submit {
-      width: 100%;
-      background: var(--gold-primary);
-      color: #ffffff;
-      border: none;
-      padding: 14px;
-      border-radius: 12px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 1.05rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-submit:hover:not(:disabled) { background: #81632e; }
-    .btn-submit:disabled { opacity: 0.65; cursor: not-allowed; }
-
-    .sent-box {
-      margin-top: 18px;
-      background: var(--success-bg);
-      border: 1px solid var(--success-border);
-      color: var(--success-text);
-      padding: 18px;
-      border-radius: 12px;
-      text-align: center;
-      font-weight: 600;
-    }
-
-    .btn-another {
-      margin-top: 12px;
-      background: #ffffff;
-      border: 1px solid var(--success-text);
-      color: var(--success-text);
-      padding: 8px 18px;
-      border-radius: 20px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .keepsake-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin: 14px 0 22px;
-    }
-
-    .btn-outline-gold {
-      background: #ffffff;
-      border: 1.5px solid var(--gold-primary);
-      color: #7c602c;
-      padding: 9px 18px;
-      border-radius: 22px;
-      font-family: 'Cairo', sans-serif;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-
-    .btn-outline-gold:hover { background: var(--gold-primary); color: #ffffff; }
-
-    .canvas-wrapper {
-      display: flex;
-      justify-content: center;
-    }
-
-    #keepsakeCanvas {
-      max-width: 100%;
-      width: 400px;
-      height: auto;
-      border-radius: 14px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
-      background: #faf8f5;
-    }
-
-    .share-box { text-align: center; margin-top: 24px; }
-
-    .is-hidden {
-      display: none;
-    }
-
-    @media (max-width: 520px) {
-      body { padding: 14px 10px 48px; }
-      .header-card { padding: 26px 16px; }
-      h1 { font-size: 1.7rem; }
-      .keepsake-toolbar { flex-direction: column; align-items: stretch; }
-      .btn-outline-gold { text-align: center; }
-    }
-
-    @media print {
-      body { background: #ffffff; padding: 0; }
-      .no-print {
-        display: none;
-      }
-      .keepsake-panel {
-        border: none;
-        box-shadow: none;
-        padding: 0;
-        margin: 0;
-      }
-      #keepsakeCanvas {
-        width: 100%;
-        max-width: 100%;
-        height: 100vh;
-        object-fit: contain;
-        border-radius: 0;
-        box-shadow: none;
-      }
-    }
+    :root { --gold:#9a793c; --light:#e6d8bd; --ink:#24211e; --muted:#57524d; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Cairo',sans-serif; background:#faf8f5; color:var(--ink); line-height:1.75; padding:20px 15px 50px; }
+    .container { max-width:720px; margin:auto; }
+    .music-bar,.card { background:#fff; border:1px solid var(--light); border-radius:18px; padding:18px; margin-bottom:20px; box-shadow:0 6px 20px #9a793c14; }
+    .music-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .music-info span { display:block; font-size:.85rem; color:var(--muted); }
+    button { font:700 .95rem 'Cairo',sans-serif; cursor:pointer; }
+    .gold-button { border:0; border-radius:22px; background:var(--gold); color:white; padding:10px 18px; }
+    .gold-button:hover { background:#81632e; }
+    .header-card { text-align:center; padding:34px 24px; position:relative; }
+    .header-card:before { content:''; position:absolute; inset:10px; border:1px solid var(--light); border-radius:14px; pointer-events:none; }
+    .monogram { font:700 3.4rem 'Amiri',serif; }
+    h1,.section-title { font-family:'Amiri',serif; text-align:center; }
+    h1 { font-size:2rem; color:#7e612d; }
+    .thank-text,.section-subtitle { text-align:center; color:var(--muted); margin:8px auto 18px; }
+    .dua-banner { display:inline-block; padding:10px 16px; background:#fdfaf4; border-right:3px solid var(--gold); border-radius:8px; font:1.2rem 'Amiri',serif; }
+    .section-title { font-size:1.55rem; }
+    label { display:block; font-weight:600; margin:14px 0 5px; }
+    input,textarea { width:100%; padding:12px 14px; border:1px solid #d5cbb9; border-radius:10px; background:#fcfbfa; font:1rem 'Cairo',sans-serif; }
+    textarea { min-height:110px; resize:vertical; }
+    input:focus,textarea:focus { outline:none; border-color:var(--gold); background:white; }
+    .quick-duas,.toolbar { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:12px 0; }
+    .chip,.outline-button { background:white; color:#6b5326; border:1px solid #decba8; border-radius:22px; padding:7px 12px; }
+    .chip { background:#f5efe4; }
+    .chip:hover,.outline-button:hover { background:var(--gold); color:white; }
+    #submitBtn { width:100%; margin-top:12px; border:0; border-radius:12px; padding:13px; background:var(--gold); color:white; }
+    #submitBtn:disabled { opacity:.65; }
+    .canvas-wrapper { display:flex; justify-content:center; }
+    #keepsakeCanvas { display:block; width:400px; max-width:100%; height:auto; background:#faf8f5; box-shadow:0 12px 30px #0002; }
+    .is-hidden { display:none !important; }
+    .sent-box { text-align:center; padding:16px; color:#224a22; background:#f1f7f1; border:1px solid #6f9f6f; border-radius:12px; }
+    @media(max-width:520px) { body{padding:14px 10px 40px}.header-card{padding:28px 16px}h1{font-size:1.7rem}.toolbar{flex-direction:column}.outline-button{width:100%} }
+    @media print { body{padding:0;background:#fff}.no-print{display:none!important}.card{border:0;box-shadow:none;padding:0;margin:0}#keepsakeCanvas{width:auto;height:100vh;max-width:100%;box-shadow:none} }
   </style>
 </head>
 <body>
-
-  <div class="container">
+  <main class="container">
     <div class="music-bar no-print">
-      <div class="music-info">
-        مبروك — رامي عياش
-        <span id="musicStatus">اضغط للتشغيل أثناء تصفح الصفحة</span>
-      </div>
-      <button type="button" class="btn-music" id="musicBtn" onclick="toggleMusic()">تشغيل الأغنية</button>
-      <audio id="bgAudio" loop preload="metadata">
-        <source src="mabrouk.mp3" type="audio/mpeg" />
-      </audio>
+      <div class="music-info">مبروك — رامي عياش<span id="musicStatus">اضغط للتشغيل أثناء تصفح الصفحة</span></div>
+      <button type="button" class="gold-button" id="musicBtn" onclick="toggleMusic()">تشغيل الأغنية</button>
+      <audio id="bgAudio" loop preload="metadata"><source src="mabrouk.mp3" type="audio/mpeg"></audio>
     </div>
-
-    <div class="header-card no-print">
-      <div class="monogram">م و</div>
-      <div class="divider"></div>
-      <h1>شكراً لمشاركتكم فرحتنا</h1>
-      <p class="thank-text">
-        بكل الحب والتقدير، نشكر كل من شرفنا بالحضور أو أسعدنا بدعوة صادقة في يوم عقد قراننا. وجودكم أتمّ فرحتنا وجعل هذه اللحظة ذكرى غالية لا تُنسى.
-      </p>
-      <div class="dua-banner">
-        «بارك الله لكما وبارك عليكما وجمع بينكما في خير»
-      </div>
-    </div>
-
-    <div class="form-card no-print">
+    <section class="card header-card no-print">
+      <div class="monogram">م و</div><h1>شكراً لمشاركتكم فرحتنا</h1>
+      <p class="thank-text">بكل الحب والتقدير، نشكر كل من شرفنا بالحضور أو أسعدنا بدعوة صادقة في يوم عقد قراننا. وجودكم أتمّ فرحتنا.</p>
+      <div class="dua-banner">«بارك الله لكما وبارك عليكما وجمع بينكما في خير»</div>
+    </section>
+    <section class="card no-print">
       <h2 class="section-title">اترك دعاءً أو كلمة خاصة للعروسين</h2>
       <p class="section-subtitle">رسالتك ستصل إلينا مباشرة لتبقى ذكرى خاصة بنا</p>
-
       <form id="privateWishForm">
-        <div class="form-group">
-          <label for="guestName">الاسم</label>
-          <input type="text" id="guestName" placeholder="اكتب اسمك هنا..." oninput="drawKeepsake()" required />
+        <label for="guestName">الاسم</label>
+        <input type="text" id="guestName" placeholder="اكتب اسمك هنا..." oninput="drawKeepsake()" required>
+        <label for="guestMessage">دعاؤك أو إهداؤك</label>
+        <div class="quick-duas">
+          <button type="button" class="chip" onclick="addDua('اللهم بارك لهما وبارك عليهما واجمع بينهما في خير 🤍')">+ دعاء البركة</button>
+          <button type="button" class="chip" onclick="addDua('ألف مبروك عقد القران، ربنا يتمم لكما على خير ويسعدكما دائماً ✨')">+ تهنئة رقيقة</button>
+          <button type="button" class="chip" onclick="addDua('اللهم اجعل بينهما مودة ورحمة وارزقهما السعادة والذرية الصالحة 🤲')">+ دعاء بالمودة</button>
         </div>
-
-        <div class="form-group">
-          <label for="guestMessage">دعاؤك أو إهداؤك</label>
-          <div class="quick-duas">
-            <span class="chip" onclick="addDua('اللهم بارك لهما وبارك عليهما واجمع بينهما في خير 🤍')">+ دعاء البركة</span>
-            <span class="chip" onclick="addDua('ألف مبروك عقد القران، ربنا يتمم لكما على خير ويسعدكما دائماً ✨')">+ تهنئة رقيقة</span>
-            <span class="chip" onclick="addDua('اللهم اجعل بينهما مودة ورحمة وارزقهما السعادة والذرية الصالحة 🤲')">+ دعاء بالمودة</span>
-          </div>
-          <textarea id="guestMessage" placeholder="اكتب دعاءك أو كلمتك للعروسين..." oninput="drawKeepsake()" required></textarea>
-        </div>
-
-        <button type="submit" class="btn-submit" id="submitBtn">إرسال للعروسين</button>
+        <textarea id="guestMessage" placeholder="اكتب دعاءك أو كلمتك للعروسين..." oninput="drawKeepsake()" required></textarea>
+        <button type="submit" id="submitBtn">إرسال للعروسين</button>
       </form>
-
-      <div class="sent-box is-hidden" id="sentBox">
-        <div>وصلت رسالتك ودعاؤك للعروسين بنجاح، شكراً لمحبتك ووجودك 🤍</div>
-        <button type="button" class="btn-another" onclick="resetForm()">إرسال رسالة أخرى</button>
+      <div class="sent-box is-hidden" id="sentBox">وصلت رسالتك ودعاؤك للعروسين بنجاح، شكراً لمحبتك ووجودك 🤍<br><button type="button" class="outline-button" onclick="resetForm()">إرسال رسالة أخرى</button></div>
+    </section>
+    <section class="card" id="keepsakeSection">
+      <h2 class="section-title no-print">معاينة وطباعة الذكرى</h2>
+      <p class="section-subtitle no-print">يظهر الدعاء داخل مساحة الكتابة في التصميم، ويمكنك حفظه أو طباعته</p>
+      <div class="toolbar no-print">
+        <button type="button" class="outline-button" onclick="window.print()">طباعة / حفظ كـ PDF</button>
+        <button type="button" class="outline-button" onclick="downloadKeepsakeImage()">حفظ كصورة PNG</button>
       </div>
-    </div>
+      <div class="canvas-wrapper"><canvas id="keepsakeCanvas" width="768" height="1376"></canvas></div>
+    </section>
+    <div class="toolbar no-print"><button type="button" class="outline-button" onclick="copyLink()">نسخ رابط الصفحة</button></div>
+  </main>
+<script>
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxV3ePGokXPPkWBckV_OKy0UGW0AnslhiTLEkvxeV-VcQMSegLXNH2zpZICw0YkL6XH6A/exec';
+  // Use the image file that is actually in the repository (WebP, not the missing JPG).
+  const bgImg = new Image();
+  bgImg.src = 'keepsake-bg.webp';
+  bgImg.onload = drawKeepsake;
+  bgImg.onerror = () => console.error('تعذر تحميل keepsake-bg.webp');
 
-    <div class="keepsake-panel" id="keepsakeSection">
-      <h2 class="section-title no-print">معاينة وطباعة الذكرى على الخلفية</h2>
-      <p class="section-subtitle no-print">تظهر الكلمات مباشرة في مساحة الإهداء فوق التصميم للطباعة أو الحفظ كصورة ذكرى</p>
-
-      <div class="keepsake-toolbar no-print">
-        <button type="button" class="btn-outline-gold" onclick="window.print()">طباعة / حفظ كـ PDF</button>
-        <button type="button" class="btn-outline-gold" onclick="downloadKeepsakeImage()">حفظ كصورة PNG</button>
-      </div>
-
-      <div class="canvas-wrapper">
-        <canvas id="keepsakeCanvas" width="768" height="1376"></canvas>
-      </div>
-    </div>
-
-    <div class="share-box no-print">
-      <button type="button" class="btn-outline-gold" onclick="copyLink()">نسخ رابط الصفحة</button>
-    </div>
-  </div>
-
-  <script>
-    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxV3ePGokXPPkWBckV_OKy0UGW0AnslhiTLEkvxeV-VcQMSegLXNH2zpZICw0YkL6XH6A/exec';
-    const BG_IMAGE_SRC = 'keepsake-bg.jpg';
-
-    const bgImg = new Image();
-    bgImg.crossOrigin = 'anonymous';
-    bgImg.src = BG_IMAGE_SRC;
-    bgImg.onload = () => drawKeepsake();
-    bgImg.onerror = () => drawKeepsake();
-
-    function loadFromQueryParams() {
-      const params = new URLSearchParams(window.location.search);
-      const nameParam = params.get('name');
-      const msgParam = params.get('msg');
-
-      if (nameParam) {
-        document.getElementById('guestName').value = nameParam;
+  function wrapArabicLines(ctx, text, maxWidth) {
+    const lines = [];
+    for (const para of text.split('\n')) {
+      const words = para.trim().split(/\s+/).filter(Boolean);
+      if (!words.length) { lines.push(''); continue; }
+      let line = words[0];
+      for (const word of words.slice(1)) {
+        const candidate = line + ' ' + word;
+        if (ctx.measureText(candidate).width <= maxWidth) line = candidate;
+        else { lines.push(line); line = word; }
       }
-      if (msgParam) {
-        document.getElementById('guestMessage').value = msgParam;
-      }
-      if (nameParam || msgParam) {
-        drawKeepsake();
-        document.getElementById('keepsakeSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      lines.push(line);
     }
+    return lines;
+  }
+  function drawKeepsake() {
+    const canvas = document.getElementById('keepsakeCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d'), w = canvas.width, h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    if (bgImg.complete && bgImg.naturalWidth) ctx.drawImage(bgImg, 0, 0, w, h);
+    else { ctx.fillStyle = '#fbf9f5'; ctx.fillRect(0, 0, w, h); }
 
-    function toggleMusic() {
-      const audio = document.getElementById('bgAudio');
-      const btn = document.getElementById('musicBtn');
-      const status = document.getElementById('musicStatus');
-
-      if (audio.paused) {
-        audio.play().then(() => {
-          btn.textContent = 'إيقاف الأغنية';
-          status.textContent = 'يتم التشغيل الآن...';
-        }).catch(() => {
-          status.textContent = 'تأكد من وجود ملف mabrouk.mp3 في نفس المجلد';
-        });
-      } else {
-        audio.pause();
-        btn.textContent = 'تشغيل الأغنية';
-        status.textContent = 'تم الإيقاف المؤقت';
-      }
+    const msg = document.getElementById('guestMessage').value.trim() || 'ألف مبروك عقد القران\nوبارك الله لكما وبارك عليكما وجمع بينكما في خير';
+    const sender = document.getElementById('guestName').value.trim();
+    ctx.direction = 'rtl'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#24211e';
+    const lines = wrapArabicLines(ctx, msg, w - 190);
+    const maxLines = 6;
+    const visibleLines = lines.slice(0, maxLines);
+    const lineHeight = 48;
+    const startY = 965 + Math.max(0, (maxLines - visibleLines.length) * lineHeight / 2);
+    ctx.font = 'bold 34px "Aref Ruqaa", "Amiri", serif';
+    visibleLines.forEach((line, i) => ctx.fillText(line, w / 2, startY + i * lineHeight, w - 190));
+    if (sender) {
+      ctx.font = 'bold 27px "Amiri", serif'; ctx.fillStyle = '#5c4924';
+      ctx.fillText('— ' + sender + ' —', w / 2, Math.min(1270, startY + visibleLines.length * lineHeight + 20), w - 190);
     }
-
-    function addDua(text) {
-      const el = document.getElementById('guestMessage');
-      el.value = el.value ? el.value + '\n' + text : text;
-      el.focus();
-      drawKeepsake();
-    }
-
-    function wrapArabicLines(ctx, text, maxWidth) {
-      const paragraphs = text.split('\n');
-      const lines = [];
-      for (const para of paragraphs) {
-        const words = para.trim().split(/\s+/).filter(Boolean);
-        if (words.length === 0) {
-          lines.push('');
-          continue;
-        }
-        let current = words[0];
-        for (let i = 1; i < words.length; i++) {
-          const test = current + ' ' + words[i];
-          if (ctx.measureText(test).width <= maxWidth) {
-            current = test;
-          } else {
-            lines.push(current);
-            current = words[i];
-          }
-        }
-        lines.push(current);
-      }
-      return lines;
-    }
-
-    function drawFallbackTemplate(ctx, w, h) {
-      ctx.fillStyle = '#fbf9f5';
-      ctx.fillRect(0, 0, w, h);
-
-      const topH = Math.round(h * 0.49);
-      const bottomY = topH + 10;
-      const bottomH = h - bottomY;
-
-      const archGrad = ctx.createLinearGradient(0, 0, 0, topH);
-      archGrad.addColorStop(0, '#f4f3f1');
-      archGrad.addColorStop(1, '#eae7e2');
-      ctx.fillStyle = archGrad;
-      ctx.fillRect(0, 0, w, topH);
-
-      ctx.strokeStyle = '#b59453';
-      ctx.lineWidth = 3;
-      ctx.strokeRect(24, 24, w - 48, topH - 40);
-
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.arc(w / 2, topH * 0.48, w * 0.31, Math.PI, 0);
-      ctx.lineTo(w * 0.81, topH);
-      ctx.lineTo(w * 0.19, topH);
-      ctx.closePath();
-      ctx.fill();
-
-      const roseColors = ['#ffffff', '#f7f5f2', '#efece6'];
-      for (let i = 0; i < 42; i++) {
-        const angle = Math.PI + (i / 41) * Math.PI;
-        const rx = w / 2 + Math.cos(angle) * (w * 0.32);
-        const ry = topH * 0.48 + Math.sin(angle) * (topH * 0.52);
-        ctx.fillStyle = roseColors[i % roseColors.length];
-        ctx.beginPath();
-        ctx.arc(rx, ry, 28 + (i % 3) * 6, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      ctx.direction = 'rtl';
-      ctx.textAlign = 'center';
-      ctx.font = 'bold 86px "Aref Ruqaa", serif';
-      ctx.fillStyle = '#181716';
-      ctx.fillText('م و', w / 2 + 12, topH * 0.56);
-
-      ctx.fillStyle = '#e4dfd5';
-      ctx.fillRect(0, topH, w, 10);
-
-      ctx.fillStyle = '#faf8f3';
-      ctx.fillRect(0, bottomY, w, bottomH);
-
-      ctx.strokeStyle = '#b59453';
-      ctx.lineWidth = 2.5;
-      ctx.strokeRect(24, bottomY + 14, w - 48, bottomH - 38);
-
-      const miniY = bottomY + 108;
-      ctx.strokeStyle = '#d7d9cf';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(w / 2, miniY, 54, 0, Math.PI * 2);
-      ctx.stroke();
-
-      ctx.font = 'bold 44px "Aref Ruqaa", serif';
-      ctx.fillStyle = '#181716';
-      ctx.fillText('م و', w / 2 + 5, miniY + 14);
-
-      const linesStartY = bottomY + 225;
-      const guideGap = 66;
-      ctx.strokeStyle = 'rgba(154, 121, 60, 0.32)';
-      ctx.lineWidth = 1.5;
-      for (let i = 0; i < 6; i++) {
-        const ly = linesStartY + i * guideGap;
-        ctx.beginPath();
-        ctx.moveTo(85, ly);
-        ctx.lineTo(w - 85, ly);
-        ctx.stroke();
-      }
-    }
-
-    function drawKeepsake() {
-      const canvas = document.getElementById('keepsakeCanvas');
-      const ctx = canvas.getContext('2d');
-      const w = canvas.width;
-      const h = canvas.height;
-
-      ctx.clearRect(0, 0, w, h);
-
-      if (bgImg.complete && bgImg.naturalWidth > 0) {
-        ctx.drawImage(bgImg, 0, 0, w, h);
-      } else {
-        drawFallbackTemplate(ctx, w, h);
-      }
-
-      const sender = document.getElementById('guestName').value.trim() || 'من أسرة وأحباب العروسين';
-      const msg = document.getElementById('guestMessage').value.trim() ||
-        'ألف مبروك عقد القران\nوبارك الله لكما وبارك عليكما وجمع بينكما في خير';
-
-      const bottomStart = Math.round(h * 0.5) + 195;
-      const bottomEnd = h - 130;
-      const availableHeight = bottomEnd - bottomStart;
-
-      ctx.direction = 'rtl';
-      ctx.textAlign = 'center';
-      ctx.font = 'bold 40px "Aref Ruqaa", serif';
-      ctx.fillStyle = '#1b1a18';
-
-      const lines = wrapArabicLines(ctx, msg, w - 150);
-      const lineHeight = 62;
-      const totalTextHeight = lines.length * lineHeight;
-      const startY = bottomStart + Math.max(24, (availableHeight - totalTextHeight - 70) / 2) + 28;
-
-      lines.forEach((line, idx) => {
-        ctx.fillText(line, w / 2, startY + idx * lineHeight);
-      });
-
-      const senderY = startY + lines.length * lineHeight + 34;
-      ctx.font = 'bold 32px "Amiri", serif';
-      ctx.fillStyle = '#5c4924';
-      ctx.fillText(sender, w / 2, senderY);
-    }
-
-    function downloadKeepsakeImage() {
-      drawKeepsake();
-      const canvas = document.getElementById('keepsakeCanvas');
-      const link = document.createElement('a');
-      link.download = 'ذكرى-كتب-الكتاب-م-و.png';
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-    }
-
-    document.getElementById('privateWishForm').addEventListener('submit', async function (e) {
-      e.preventDefault();
-      const name = document.getElementById('guestName').value.trim();
-      const message = document.getElementById('guestMessage').value.trim();
-      const btn = document.getElementById('submitBtn');
-      const sentBox = document.getElementById('sentBox');
-
-      if (!name || !message) return;
-
-      btn.disabled = true;
-      btn.textContent = 'جاري الإرسال...';
-
-      try {
-        await fetch(SCRIPT_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, message })
-        });
-
-        drawKeepsake();
-        this.classList.add('is-hidden');
-        sentBox.classList.remove('is-hidden');
-      } catch (err) {
-        alert('حدث خطأ أثناء الإرسال، حاول مرة أخرى.');
-        btn.disabled = false;
-        btn.textContent = 'إرسال للعروسين';
-      }
-    });
-
-    function resetForm() {
-      const form = document.getElementById('privateWishForm');
-      const btn = document.getElementById('submitBtn');
-      form.reset();
-      btn.disabled = false;
-      btn.textContent = 'إرسال للعروسين';
-      document.getElementById('sentBox').classList.add('is-hidden');
-      form.classList.remove('is-hidden');
-      drawKeepsake();
-    }
-
-    function copyLink() {
-      navigator.clipboard.writeText(window.location.href).then(() => {
-        alert('تم نسخ رابط الصفحة!');
-      });
-    }
-
+  }
+  function addDua(text) {
+    const el = document.getElementById('guestMessage');
+    el.value = el.value ? el.value + '\n' + text : text;
+    el.focus(); drawKeepsake();
+  }
+  function toggleMusic() {
+    const audio = document.getElementById('bgAudio'), btn = document.getElementById('musicBtn'), status = document.getElementById('musicStatus');
+    if (audio.paused) audio.play().then(() => { btn.textContent = 'إيقاف الأغنية'; status.textContent = 'يتم التشغيل الآن...'; }).catch(() => { status.textContent = 'تأكد من وجود ملف mabrouk.mp3 في نفس المجلد'; });
+    else { audio.pause(); btn.textContent = 'تشغيل الأغنية'; status.textContent = 'تم الإيقاف المؤقت'; }
+  }
+  function downloadKeepsakeImage() {
+    drawKeepsake(); const link = document.createElement('a');
+    link.download = 'ذكرى-كتب-الكتاب-م-و.png'; link.href = document.getElementById('keepsakeCanvas').toDataURL('image/png'); link.click();
+  }
+  document.getElementById('privateWishForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const name = document.getElementById('guestName').value.trim(), message = document.getElementById('guestMessage').value.trim();
+    if (!name || !message) return;
+    const btn = document.getElementById('submitBtn'); btn.disabled = true; btn.textContent = 'جاري الإرسال...';
+    try {
+      await fetch(SCRIPT_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body:JSON.stringify({name,message}) });
+      drawKeepsake(); this.classList.add('is-hidden'); document.getElementById('sentBox').classList.remove('is-hidden');
+    } catch (err) { alert('حدث خطأ أثناء الإرسال، حاول مرة أخرى.'); btn.disabled = false; btn.textContent = 'إرسال للعروسين'; }
+  });
+  function resetForm() {
+    const form = document.getElementById('privateWishForm'); form.reset(); form.classList.remove('is-hidden');
+    document.getElementById('sentBox').classList.add('is-hidden');
+    const btn = document.getElementById('submitBtn'); btn.disabled = false; btn.textContent = 'إرسال للعروسين'; drawKeepsake();
+  }
+  function copyLink() { navigator.clipboard.writeText(location.href).then(() => alert('تم نسخ رابط الصفحة!')); }
+  function loadFromQueryParams() {
+    const params = new URLSearchParams(location.search);
+    if (params.has('name')) document.getElementById('guestName').value = params.get('name');
+    if (params.has('msg')) document.getElementById('guestMessage').value = params.get('msg');
+    if (params.has('name') || params.has('msg')) document.getElementById('keepsakeSection').scrollIntoView({behavior:'smooth', block:'start'});
     drawKeepsake();
-    loadFromQueryParams();
-  </script>
+  }
+  drawKeepsake(); loadFromQueryParams();
+</script>
 </body>
 </html>
